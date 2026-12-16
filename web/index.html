@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ride History | Porto Taxi GPS Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">RH</div>
+    <div><div class="brand-title">Ride History</div><div class="brand-subtitle">CASSANDRA GPS ARCHIVE</div></div>
+    <div class="topbar-right"><span class="status-dot"></span><span id="db-status">Connecting to Cassandra</span></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">URBAN MOBILITY DATA EXPLORER</div>
+      <h1>Every trip leaves a trail.</h1>
+      <p>Explore real taxi trips and timestamped GPS history from Porto, Portugal.</p>
+      <div class="source-note"><strong>DATA SOURCE</strong><span id="dataset-name">UCI Taxi Service Trajectory · Porto, 2013–2014</span><a href="https://archive.ics.uci.edu/dataset/339/taxi%2B" target="_blank" rel="noreferrer">UCI dataset ↗</a></div>
+    </section>
+    <section class="stats" aria-label="Dataset overview">
+      <article class="stat-card"><span class="stat-label">TRIPS LOADED</span><strong id="trip-count">—</strong><span class="stat-foot">UCI trip records</span></article>
+      <article class="stat-card"><span class="stat-label">GPS LOCATIONS</span><strong id="point-count">—</strong><span class="stat-foot">Recorded along trips</span></article>
+      <article class="stat-card"><span class="stat-label">LOCATION CADENCE</span><strong>15 sec</strong><span class="stat-foot">Per UCI data definition</span></article>
+    </section>
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="section-heading"><span class="step">01</span><div><h2>Choose a taxi</h2><p>Browse available anonymized taxi IDs.</p></div></div>
+        <label class="field-label" for="driver-select">TAXI / DRIVER ID</label>
+        <select id="driver-select"><option value="">Loading taxi IDs…</option></select>
+        <div class="section-heading trip-heading"><span class="step">02</span><div><h2>Trip history</h2><p id="trip-hint">Select a taxi to see its trips.</p></div></div>
+        <div id="trip-list" class="trip-list"><div class="empty-state">Trips will appear here.</div></div>
+      </aside>
+      <section class="map-panel">
+        <div class="map-heading"><div><span class="field-label">SELECTED TRIP</span><h2 id="selected-title">Choose a trip to view its GPS history</h2></div><div id="point-badge" class="point-badge">NO GPS TRACE</div></div>
+        <div id="map"></div>
+        <div class="map-legend"><span><i class="legend-start"></i>Start</span><span><i class="legend-route"></i>Recorded GPS path</span><span><i class="legend-end"></i>End</span><span id="point-total" class="point-total"></span></div>
+      </section>
+    </section>
+    <footer><span>Trip trajectories are real records from the UCI dataset. Taxi IDs are anonymized dataset identifiers.</span><a href="/docs" target="_blank">API documentation</a></footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
