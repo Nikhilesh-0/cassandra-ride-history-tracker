@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const map = L.map('map', {zoomControl: true}).setView([41.1579, -8.6291], 12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO', maxZoom: 19
+  attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
 }).addTo(map);
 let routeLayer = null;
 let markerLayer = null;
