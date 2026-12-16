@@ -76,7 +76,7 @@ Requirements: Docker Desktop (or Docker Engine with Compose), Python 3.12+, and 
 
 4. Open [http://localhost:8000](http://localhost:8000). Check [the health endpoint](http://localhost:8000/api/health), [dataset counts](http://localhost:8000/api/metadata), and [interactive API documentation](http://localhost:8000/docs).
 
-5. Choose a taxi, then a trip. The trip list shows its start time, GPS point count, source missing-data flag when present, and call type. The map shows the recorded route with start and destination markers.
+5. Choose a taxi, then a trip. The trip list shows its start time, GPS point count, source missing-data flag when present, and call type. The map shows the recorded route, a marker for every GPS sample, and start and destination markers. Click a GPS sample to inspect its sequence number, timestamp, latitude, and longitude.
 
 Stop the services with `docker compose down`. The Cassandra volume persists between starts. Use `docker compose down -v` only if you intentionally want to delete the local database volume.
 
