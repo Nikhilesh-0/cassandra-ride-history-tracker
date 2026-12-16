@@ -4,12 +4,14 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
 }).addTo(map);
 let routeLayer = null;
+let pointLayer = null;
 let markerLayer = null;
 
 function showEmptyMap() {
   if (routeLayer) map.removeLayer(routeLayer);
+  if (pointLayer) map.removeLayer(pointLayer);
   if (markerLayer) map.removeLayer(markerLayer);
-  routeLayer = markerLayer = null;
+  routeLayer = pointLayer = markerLayer = null;
   map.setView([41.1579, -8.6291], 12);
   $('selected-title').textContent = 'Choose a trip to view its GPS history';
   $('point-badge').textContent = 'NO GPS TRACE';
@@ -81,8 +83,15 @@ async function loadLocations(trip) {
     const points = data.points;
     const latlngs = points.map(point => [point.latitude, point.longitude]);
     if (routeLayer) map.removeLayer(routeLayer);
+    if (pointLayer) map.removeLayer(pointLayer);
     if (markerLayer) map.removeLayer(markerLayer);
     routeLayer = L.polyline(latlngs, {color: '#126c59', weight: 4, opacity: .88, lineCap: 'round'}).addTo(map);
+    pointLayer = L.layerGroup(points.map(point => L.circleMarker(
+      [point.latitude, point.longitude],
+      {radius: 3, color: '#ffffff', weight: 1.5, fillColor: '#126c59', fillOpacity: .95}
+    ).bindPopup(
+      `<strong>GPS point ${point.index + 1}</strong><br>Time: ${point.time}<br>Latitude: ${point.latitude}<br>Longitude: ${point.longitude}`
+    ))).addTo(map);
     const icon = (kind) => L.divIcon({className: '', html: `<span class="marker-pin marker-${kind}" style="display:block;width:13px;height:13px"></span>`, iconSize: [13,13], iconAnchor: [6,6]});
     markerLayer = L.layerGroup([
       L.marker(latlngs[0], {icon: icon('start')}).bindPopup('Trip start'),
