@@ -16,6 +16,9 @@ def open_csv(path: Path):
         member = next((name for name in archive.namelist() if name.lower().endswith(".csv")), None)
         if not member:
             raise ValueError("The ZIP archive does not contain a CSV file.")
+        print(f"Opening CSV: {member}")
+        if "test" in member.lower() or "solution" in member.lower():
+            raise ValueError(f"Wrong file: {member}. Use train.csv.zip.")
         return archive, archive.open(member, "r")
     return None, path.open("rb")
 
